@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "shariahCriteria": {
+          "type": "object",
+          "properties": {
+            "debtThreshold": { "type": "number" },
+            "interestIncomeThreshold": { "type": "number" },
+            "liquidAssetsThreshold": { "type": "number" },
+            "marketCapType": { "type": "string", "enum": ["market", "total"] }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "WatchlistItem": {
+      "title": "Watchlist Item",
+      "description": "A stock added to a user's watchlist",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "sector": { "type": "string" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "symbol"]
+    },
+    "PortfolioItem": {
+      "title": "Portfolio Item",
+      "description": "A stock holding in a user's portfolio",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "quantity": { "type": "number" },
+        "averagePrice": { "type": "number" },
+        "sector": { "type": "string" },
+        "isHalal": { "type": "boolean" },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "symbol", "quantity", "averagePrice"]
+    },
+    "Alert": {
+      "title": "Price Alert",
+      "description": "A price alert set by a user",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "symbol": { "type": "string" },
+        "targetPrice": { "type": "number" },
+        "condition": { "type": "string", "enum": ["above", "below"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "symbol", "targetPrice", "condition"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/watchlists/{itemId}": {
+      "schema": "WatchlistItem",
+      "description": "User watchlists"
+    },
+    "/portfolio/{itemId}": {
+      "schema": "PortfolioItem",
+      "description": "User portfolios"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "User price alerts"
+    }
+  }
+}
